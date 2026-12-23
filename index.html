@@ -55,15 +55,45 @@ html{scroll-padding-top:66px}.hero{padding-block:28px}h1{font-size:2rem}h2{font-
 <h2 id="visa">Visa in four steps</h2><div class="c"><p>1. Book flights and hotels.</p><p>2. Apply for a 30-day UAE tourist e-visa for each person through Emirates or a registered agent.</p><p>3. Upload passport (6 months or more validity), white-background photo, return ticket and hotel booking.</p><p>4. Pay (about ₹8,000 each) now, this week, and carry printed copies.</p></div>
 <h2 id="todo">Booking checklist</h2><div class="c"><label><input type="checkbox" id="t0"> Flights for everyone</label><label><input type="checkbox" id="t1"> Hotels</label><label><input type="checkbox" id="t2"> Visas (apply this week)</label><label><input type="checkbox" id="t3"> Palm skydive, At.mosphere, yacht and limousine</label><label><input type="checkbox" id="t4"> Ferrari World tickets</label><label><input type="checkbox" id="t5"> Safari, AYA, garden, Frame, Museum, Aquaventure, SeaWorld, Global Village tickets and Mandir registration</label><label><input type="checkbox" id="t6"> Travel insurance</label></div>
 <section id="notes" style="max-width:880px;margin:32px auto;padding:0 16px">
-<h2><label for="mynotes">Our notes</label></h2>
-<p>Write booking numbers, ideas or things to buy. Notes are saved in this browser, on this device only.</p>
-<textarea id="mynotes" rows="10" style="box-sizing:border-box;width:100%;padding:14px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #9aa5b1;border-radius:12px;resize:vertical"></textarea>
+<h2>Family notes</h2>
+<p>Keep things in mind together. Saved notes are visible to everyone who has this link.</p>
+<form id="noteform">
+<input id="notename" maxlength="30" placeholder="Your name (optional)" aria-label="Your name" style="box-sizing:border-box;width:100%;padding:12px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #9aa5b1;border-radius:12px;margin-bottom:8px">
+<textarea id="mynotes" rows="3" maxlength="1000" placeholder="For example: carry passports to the Mandir" aria-label="Your note" style="box-sizing:border-box;width:100%;padding:12px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #9aa5b1;border-radius:12px;resize:vertical"></textarea>
+<button type="submit" style="margin-top:8px;padding:10px 18px;font:inherit;font-size:15px;border:1px solid #9aa5b1;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Save note</button>
+</form>
 <p id="notestate" role="status" style="font-size:13px"></p>
+<div id="notelist"></div>
 </section>
 <script>
-(function(){var t=document.getElementById('mynotes'),m=document.getElementById('notestate');
-try{t.value=localStorage.getItem('trip-notes')||''}catch(e){m.textContent='This browser is blocking saving.'}
-t.addEventListener('input',function(){try{localStorage.setItem('trip-notes',t.value);m.textContent='Saved'}catch(e){m.textContent='Not saved. Copy your notes somewhere safe.'}})})();
+(function(){
+var $=function(i){return document.getElementById(i)},form=$('noteform'),t=$('mynotes'),n=$('notename'),m=$('notestate'),box=$('notelist');
+try{t.value=localStorage.getItem('trip-notes')||'';n.value=localStorage.getItem('trip-name')||''}catch(e){}
+function keep(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+t.addEventListener('input',function(){keep('trip-notes',t.value)});
+function api(url,opt){return fetch(url,opt).then(function(r){if(!r.ok)throw 0;return r.status===204?null:r.json()})}
+function show(list){
+box.textContent='';
+if(!list.length){box.textContent='No notes yet.';return}
+list.forEach(function(o){
+var d=document.createElement('div');d.style.cssText='border-top:1px solid #d5dbe3;padding:12px 0';
+var p=document.createElement('p');p.style.cssText='margin:0;white-space:pre-wrap;overflow-wrap:anywhere';p.textContent=o.text;
+var w=document.createElement('small');w.textContent=(o.name||'Someone')+' · '+new Date(Number(o.id.split('-')[0])).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' ';
+var x=document.createElement('button');x.type='button';x.textContent='Remove';x.style.cssText='font:inherit;border:0;background:none;text-decoration:underline;color:inherit;cursor:pointer;padding:6px';
+x.onclick=function(){if(x.textContent==='Remove'){x.textContent='Tap again to remove for everyone';return}
+api('/api/notes?id='+encodeURIComponent(o.id),{method:'DELETE'}).then(load).catch(function(){m.textContent='Could not remove. Try again.'})};
+d.append(p,w,x);box.append(d)})}
+function load(){return api('/api/notes').then(show).catch(function(){box.textContent='Shared notes could not load here. Open dubai-abudabi.vercel.app to read and save them.'})}
+form.addEventListener('submit',function(e){
+e.preventDefault();if(!t.value.trim())return;
+var btn=form.querySelector('button');btn.disabled=true;m.textContent='Saving…';keep('trip-name',n.value);
+api('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value,text:t.value})})
+.then(function(){t.value='';keep('trip-notes','');m.textContent='Saved for everyone.';return load()})
+.catch(function(){m.textContent='Not saved. Your text is still here, so try again.'})
+.then(function(){btn.disabled=false})});
+load();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+})();
 </script>
 </main>
 <script>
