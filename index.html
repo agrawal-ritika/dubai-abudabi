@@ -41,7 +41,7 @@ html{scroll-padding-top:66px}.hero{padding-block:28px}h1{font-size:2rem}h2{font-
 #tot{font-size:2rem}
 }
 </style>
-<nav><div class="w"><a href="#ask">Ask</a><a href="#glance">Overview</a><a href="#plan">Day plan</a><a href="#cafes">Cafés</a><a href="#stay">Hotels</a><a href="#flights">Flights</a><a href="#money">Budget</a><a href="#visa">Visa</a><a href="#todo">Checklist</a></div></nav>
+<nav><div class="w"><a href="#ask">Ask</a><a href="#glance">Overview</a><a href="#plan">Day plan</a><a href="#cafes">Cafés</a><a href="#stay">Hotels</a><a href="#flights">Flights</a><a href="#money">Budget</a><a href="#visa">Visa</a><a href="#todo">Checklist</a><a href="#notes">Notes</a></div></nav>
 <div class="hero"><div class="w"><h1>Dubai and Abu Dhabi, day by day</h1><p>10 to 18 January 2027 for four adults from Bengaluru. Five nights in Dubai, then three in Abu Dhabi.</p></div></div>
 <main class="w" style="padding-bottom:56px">
 <div class="note"><b>Book now, the trip is under three weeks away.</b> Apply for visas first, then flights, hotels and skydive. The Dubai Shopping Festival runs until 17 January. Carry a light jacket for evenings. Times below are suggestions, not bookings.</div>
@@ -54,6 +54,17 @@ html{scroll-padding-top:66px}.hero{padding-block:28px}h1{font-size:2rem}h2{font-
 <h2 id="money">Budget for all four</h2><div class="c"><div class="m"><span>Emirates return, 4 people</span><b>₹170,000</b><i style="width:100%"></i></div><div class="m"><span>Hotels, 2 rooms, 8 nights</span><b>₹140,400</b><i style="width:83%"></i></div><div class="m"><span>Tickets and Palm skydive</span><b>₹152,600</b><i style="width:94%"></i></div><div class="m"><span>Added experiences and limousine</span><b>₹189,600</b><i style="width:85%"></i></div><small>Includes SeaWorld ₹42,100, Global Village ₹2,600, At.mosphere ₹52,000, Aquaventure ₹37,400, yacht ₹20,800, Museum ₹16,500, limousine ₹13,000 and Frame ₹5,200.</small><div class="m"><span>Food</span><b>₹58,500</b><i style="width:34%"></i></div><div class="m"><span>Taxis</span><b>₹44,200</b><i style="width:26%"></i></div><div class="m"><span>Visas</span><b>₹32,000</b><i style="width:19%"></i></div><div class="m"><span>Mom’s onward flight</span><b>₹7,000</b><i style="width:4%"></i></div><p><b>Optional extras</b></p><label><input type="checkbox" id="o0" value="20800"> Desert safari with dinner <b>+₹20,800</b></label><label><input type="checkbox" id="o1" value="71500"> Brother skydives too, over the Palm <b>+₹71,500</b></label><label><input type="checkbox" id="o2" value="115500"> One night at Atlantis, 2 rooms (extra over planned hotel) <b>+₹115,500</b></label><div id="tot">₹7,94,300</div><p id="left">₹1,94,300 over your ₹6 lakh limit</p><small>Planning estimates, not live quotes. Atlantis guests usually get Aquaventure included, so check before buying tickets. Shopping is not included.</small></div>
 <h2 id="visa">Visa in four steps</h2><div class="c"><p>1. Book flights and hotels.</p><p>2. Apply for a 30-day UAE tourist e-visa for each person through Emirates or a registered agent.</p><p>3. Upload passport (6 months or more validity), white-background photo, return ticket and hotel booking.</p><p>4. Pay (about ₹8,000 each) now, this week, and carry printed copies.</p></div>
 <h2 id="todo">Booking checklist</h2><div class="c"><label><input type="checkbox" id="t0"> Flights for everyone</label><label><input type="checkbox" id="t1"> Hotels</label><label><input type="checkbox" id="t2"> Visas (apply this week)</label><label><input type="checkbox" id="t3"> Palm skydive, At.mosphere, yacht and limousine</label><label><input type="checkbox" id="t4"> Ferrari World tickets</label><label><input type="checkbox" id="t5"> Safari, AYA, garden, Frame, Museum, Aquaventure, SeaWorld, Global Village tickets and Mandir registration</label><label><input type="checkbox" id="t6"> Travel insurance</label></div>
+<section id="notes" style="max-width:880px;margin:32px auto;padding:0 16px">
+<h2><label for="mynotes">Our notes</label></h2>
+<p>Write booking numbers, ideas or things to buy. Notes are saved in this browser, on this device only.</p>
+<textarea id="mynotes" rows="10" style="box-sizing:border-box;width:100%;padding:14px;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #9aa5b1;border-radius:12px;resize:vertical"></textarea>
+<p id="notestate" role="status" style="font-size:13px"></p>
+</section>
+<script>
+(function(){var t=document.getElementById('mynotes'),m=document.getElementById('notestate');
+try{t.value=localStorage.getItem('trip-notes')||''}catch(e){m.textContent='This browser is blocking saving.'}
+t.addEventListener('input',function(){try{localStorage.setItem('trip-notes',t.value);m.textContent='Saved'}catch(e){m.textContent='Not saved. Copy your notes somewhere safe.'}})})();
+</script>
 </main>
 <script>
 const days=[...document.querySelectorAll('.day')],tabs=[...document.querySelectorAll('.tabs a')],pv=document.getElementById('pv'),nx=document.getElementById('nx');let cur=0;
